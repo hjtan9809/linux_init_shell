@@ -56,8 +56,7 @@ install_software() {
     sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
     sudo flatpak remote-modify flathub --url=https://mirrors.cernet.edu.cn/flathub
     sudo flatpak install -y flathub com.usebottles.bottles io.github.linx_systems.ClamUI org.gtk.Gtk3theme.adw-gtk3 org.gtk.Gtk3theme.adw-gtk3-dark
-    flatpak override --user --filesystem=~/Games com.usebottles.bottles
-    flatpak override --user --filesystem=~/.local/share/Steam/compatibilitytools.d: com.usebottles.bottles
+    flatpak override --user --filesystem=~/Games --filesystem=~/.local/share/Steam/compatibilitytools.d com.usebottles.bottles
     sudo zypper rm --clean-deps ibus vim-data-common ibus-dict-emoji ibus-gtk-32bit  ibus-sunpinyin libibus-1_0-5
     sudo zypper dist-upgrade --from packman-essentials --allow-vendor-change
 

@@ -57,6 +57,7 @@ install_software() {
     sudo flatpak remote-modify flathub --url=https://mirrors.cernet.edu.cn/flathub
     sudo flatpak install -y flathub com.usebottles.bottles io.github.linx_systems.ClamUI org.gtk.Gtk3theme.adw-gtk3 org.gtk.Gtk3theme.adw-gtk3-dark
     flatpak override --user --filesystem=~/Games com.usebottles.bottles
+    flatpak override --user --filesystem=~/.local/share/Steam/compatibilitytools.d: com.usebottles.bottles
     sudo zypper rm --clean-deps ibus vim-data-common ibus-dict-emoji ibus-gtk-32bit  ibus-sunpinyin libibus-1_0-5
     sudo zypper dist-upgrade --from packman-essentials --allow-vendor-change
 
@@ -64,6 +65,7 @@ install_software() {
         sudo zypper --non-interactive in kmscon-pango
         sudo zypper --non-interactive in --no-recommends fcitx5-rime rebootmgr
         sudo flatpak -y install flathub com.tencent.WeChat
+        flatpak override --user  --env=QT_IM_MODULE=text-input-unstable-v3 --filesystem=~/.local/share/fcitx5:ro com.tencent.WeChat
     fi
 
     if [[ "$IS_NVIDIA" -eq 1 ]]; then

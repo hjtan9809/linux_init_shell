@@ -168,7 +168,7 @@ PKGS=(
     cockpit-firewalld cockpit-networkmanager cockpit-repos
     cockpit-selinux cockpit-storaged cockpit-system
     power-profiles-daemon mihomo plymouth
-    code
+    code mozilla-openh264
 )
 
 install_software() {
@@ -180,7 +180,6 @@ install_software() {
     add_zypper_repo mirror-oss            'https://mirrors.cernet.edu.cn/opensuse/tumbleweed/repo/oss/' 98 -cfg
     add_zypper_repo mirror-non-oss        'https://mirrors.cernet.edu.cn/opensuse/tumbleweed/repo/non-oss/' 98 -cfg
     add_zypper_repo mirror-factory-update 'https://mirrors.cernet.edu.cn/opensuse/update/tumbleweed/' 98 -cfg
-    add_zypper_repo packman-essentials    'https://mirrors.ustc.edu.cn/packman/suse/openSUSE_Tumbleweed' 90 -cf
 
     if have rpm; then
         run sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc \
@@ -245,10 +244,6 @@ install_software() {
     log "== Removing ibus =="
     run sudo zypper -n remove ibus ibus-gtk ibus-dict-emoji ibus-sunpinyin libibus-1_0-5 \
         || warn "could not remove every ibus package (some may not be installed)"
-
-    log "== Vendor switch to Packman =="
-    run sudo zypper -n dist-upgrade --from packman-essentials --allow-vendor-change \
-        || warn "Packman upgrade failed; some codecs may still be the openSUSE builds"
 
     if [[ "${LANG:-}" == *zh_CN* ]]; then
         log "== Chinese locale additions =="
